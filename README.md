@@ -1,2 +1,2 @@
 # projekt-zaliczeniowy-systemrezerwacji
-projekt zaliczeniowy Iwo Mikusek-Windloch
+projekt zaliczeniowy Iwo Mikusek
