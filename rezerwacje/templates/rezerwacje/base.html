@@ -5,7 +5,9 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    
+   
+    <link rel="stylesheet" href="{% static 'rezerwacje/css/styles.css' %}">
+
     <title>
         {% block title%}
             Rezerwacje
@@ -14,6 +16,24 @@
 </head>
 
 <body>
+    <header>
+        <h2>Logo</h2>
+        <nav>
+            <button type="button" class="button_biznes">Dodaj biznes</button>
+            <button type="button" class="button_zaloguj">Zaloguj się</button>
+        </nav>
+    </header>
+
+<main>
+    {% block content %}
+    {% endblock %}
+</main>
+
+<footer>
+        <p>mail:@example.com</p>
+        <p>telefon:</p>
+        <p>adres:</p>
+</footer>
 
 </body>
 
