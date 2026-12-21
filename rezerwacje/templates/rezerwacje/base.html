@@ -7,6 +7,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
    
     <link rel="stylesheet" href="{% static 'rezerwacje/css/styles.css' %}">
+    {% block extra_css %}{% endblock %}
 
     <title>
         {% block title%}
@@ -17,10 +18,10 @@
 
 <body>
     <header>
-        <h2>Logo</h2>
+        <a href="{% url 'home' %}" class="logo">Logo</a>
         <nav>
             <button type="button" class="button_biznes">Dodaj biznes</button>
-            <button type="button" class="button_zaloguj">Zaloguj się</button>
+            <a href="{% url 'login' %}" class="button_zaloguj">Zaloguj się</a>
         </nav>
     </header>
 
@@ -31,7 +32,9 @@
 
 <footer>
         <p>mail:@example.com</p>
+        <p></p>
         <p>telefon:</p>
+        <p></p>
         <p>adres:</p>
 </footer>
 

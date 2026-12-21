@@ -1,0 +1,128 @@
+.karta-logowanie {
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    max-width: 400px;
+    min-height: 500px;
+    margin: 40px auto;
+    padding: 20px;
+    background-color: rgb(255, 255, 255);
+    border-radius: 20px;
+    box-shadow: 0px 4px 8px rgba(0, 0, 0, 0.6);
+}
+
+.zakladki {
+    display: flex;
+    background-color: rgb(228, 228, 228);
+    border-radius: 20px;
+    margin-bottom: 20px;
+}
+
+.zakladki button {
+    flex: 1;
+    padding: 10px;
+    border: none;
+    text-decoration: none;
+    color: inherit;
+    border-radius: 20px;
+    cursor: pointer;
+}
+
+.zakladki button.active {
+    background-color: rgb(255, 255, 255);
+    box-shadow: 0px 4px 8px rgba(0, 0, 0, 0.6);
+}
+
+.register, .imie {
+    display: flex;
+    flex-direction: column;
+}
+
+.register, .imie[hidden] {
+    display: none;
+}
+
+.input-label {
+    margin-bottom: 15px;
+}
+
+.input-form {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+}
+
+.input-form input {
+    padding: 10px;
+    margin-bottom: 10px;
+    border: none;
+    border-radius: 20px;
+    background-color: rgb(236, 236, 236);
+}
+
+.logreg_button {
+    margin-top: auto;
+    padding: 10px;  
+    border: none;
+    border-radius: 20px;
+    background: linear-gradient(to right, rgb(35, 127, 201), rgb(0, 100, 200)); 
+    font-size: 16px;
+    cursor: pointer; 
+}
+
+.logreg_button:hover {
+    background: linear-gradient(to right, rgb(61, 126, 255), rgb(0, 80, 200)); 
+}
+
+.switch {
+  position: relative;
+  display: inline-block;
+  width: 46px;
+  height: 24px;
+}
+
+.switch input {
+  display: none;
+}
+
+.slider {
+  position: absolute;
+  inset: 0;
+  background: rgb(131, 131, 131);
+  border-radius: 999px;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.slider::before {
+  content: "";
+  position: absolute;
+  width: 18px;
+  height: 18px;
+  left: 3px;
+  top: 3px;
+  background: #fff;
+  border-radius: 50%;
+  transition: 0.2s;
+}
+
+.switch input:checked + .slider {
+  background: #1676df;
+}
+
+.switch input:checked + .slider::before {
+  transform: translateX(22px);
+}
+
+.biznes-checkbox {
+  margin-top: 12px; 
+}
+
+.checkbox-label {
+  display: inline-flex;
+  align-items: center; 
+  gap: 10px;           
+  font-size: 16px;
+  line-height: 1;
+  cursor: pointer;
+}

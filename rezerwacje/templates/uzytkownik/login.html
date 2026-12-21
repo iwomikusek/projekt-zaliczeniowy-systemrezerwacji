@@ -1,0 +1,83 @@
+{% extends "rezerwacje/base.html" %}
+{% load static %}
+
+{% block title %}
+Zaloguj się
+{% endblock %}
+
+{% block extra_css %}
+  <link rel="stylesheet" type="text/css" href="{% static 'rezerwacje/css/login-register.css' %}">
+{% endblock %}
+
+{% block login_button %}{% endblock %}
+
+{% block content %}
+  <div class="karta-logowanie">
+    <div class="zakladki">
+      <button class="button" id="tab-login">Logowanie</button>
+      <button class="button" id="tab-register">Rejestracja</button>
+    </div>
+
+    <form method="post" class="input-form" id="auth-form">
+      {% csrf_token %}
+      {% for field in form %}
+      {{ field.errors }}
+      {% endfor %}
+      {{ form.non_field_errors }}
+
+      <div class="imie" id="register-imie">
+      <label for="imie" class="input-label">Imię i Nazwisko</label>
+      <input type="text" name="imie" id="imie" class="input-field">
+      </div>
+  
+      <label for="email" class="input-label">Adres e-mail</label>
+      <input type="email" name="username" id="email" class="input-field" required>
+
+      <label for="password" class="input-label">Hasło</label>
+      <input type="password" name="password" id="password" class="input-field" required>
+
+      <div class="register" id="register-repeat-password">
+      <label for="password2" class="input-label">Powtórz hasło</label>
+      <input type="password" name="password2" id="password2" class="input-field">
+      </div>
+
+      <div class="biznes-checkbox" id="register-biznes">
+        <label class="checkbox-label">
+          <span class="switch">
+            <input type="checkbox" name="biznes-checkbox" id="biznes-checkbox">
+            <span class="slider"></span>
+          </span>
+        Jestem Przedsiębiorcą
+        </label>
+      </div>
+
+      <button type="submit" class="logreg_button" id="auth-button"></button>
+    </form>
+  </div>
+
+  <script>
+    const mode = (id) => document.getElementById(id);
+
+    function switchMode(register) {
+      mode('auth-form').action = register ? "{% url 'register' %}" : "{% url 'login' %}";
+      mode("password").name = register ? "password1" : "password";
+      mode("register-imie").hidden = !register;
+      mode("imie").disabled = !register;
+      mode("imie").required = register;
+      mode("register-repeat-password").hidden = !register;
+      mode("password2").disabled = !register;
+      mode("password2").required = register;
+      mode("register-biznes").hidden = !register;
+      mode("biznes-checkbox").disabled = !register;
+      mode("auth-button").textContent = register ? "Utwórz konto" : "Zaloguj się";
+      mode("tab-login").classList.toggle("active", !register);
+      mode("tab-register").classList.toggle("active", register);
+    }
+
+    mode("tab-login").onclick = () => switchMode(false);
+    mode("tab-register").onclick = () => switchMode(true);
+  switchMode(mode("auth-form").dataset.register === "true");
+  </script>
+    
+{% endblock %}
+
