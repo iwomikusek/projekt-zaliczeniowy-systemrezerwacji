@@ -20,8 +20,30 @@
     <header>
         <a href="{% url 'home' %}" class="logo">Logo</a>
         <nav>
-            <button type="button" class="button_biznes">Dodaj biznes</button>
-            <a href="{% url 'login' %}" class="button_zaloguj">Zaloguj się</a>
+            <a href="{% url 'biznes' %}" class="button_biznes">Dodaj Biznes</a>
+            {% if user.is_authenticated %}
+                <details class="account">
+                    <summary aria-label="Menu">
+                        <img src="{% static 'rezerwacje/images/user-logged.png' %}" alt="Konto" class="konto_button">
+                    </summary>
+                    <div class="konto-lista">
+                        {% if is_business %}
+                            <a href="#">Moje usługi</a>
+                        {% else %} 
+                            <a href="#">Moje Rezerwacje</a>
+                        {% endif %}
+
+                        <a href="#">Polubione</a>
+                        
+                        <form method="post" action="{% url 'logout' %}">
+                            {% csrf_token %}
+                            <button type="submit">Wyloguj się</button>
+                        </form>
+                    </div>
+                </details>
+            {% else %}
+                <a href="{% url 'login' %}" class="button_zaloguj">Zaloguj się</a>
+            {% endif %}
         </nav>
     </header>
 

@@ -4,3 +4,46 @@
 {% block title %}
 Dodaj Biznes
 {% endblock %}
+
+{% block extra_css %}
+  <link rel="stylesheet" type="text/css" href="{% static 'rezerwacje/css/login-register.css' %}">
+{% endblock %}
+
+{% block content %}
+    <div class="karta-logowanie karta-biznes">
+        <h1> Dodaj Swoj Biznes</h1> 
+
+        <form method="post" class="input-form grid-biznes">
+            {% csrf_token %}
+
+            <label class="field">Nazwa Biznesu
+            <input type="text" name="nazwa" required>
+            </label>
+
+            <label class="field field-name">Lokalizacja
+            <input type="text" name="adres" required>
+            </label>
+
+            <label class="field">Telefon
+            <input type="text" name="telefon" required>
+            </label>
+
+            <label class="field">Kategoria
+                <select name="Kategoria" required>
+                    <option value="">Wybierz</option>
+                    <option value="fryzjer">Fryzjer</option>
+                    <option value="barber">Barber</option>
+                    <option value="kosmetyczka">Kosmetyczka</option>
+                    <option value="masaz">Masaz</option>
+                    <option value="inne">Inne</option>
+                </select>
+            </label>
+
+            <label class="field-opis">Opis
+            <input type="text" name="opis" rows="4" required>
+            </label>
+
+            <button type="submit" class="logreg_button">Dodaj</button>
+        </form>
+    </div>
+{% endblock %}

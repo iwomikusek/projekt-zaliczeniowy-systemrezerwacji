@@ -18,6 +18,13 @@ header {
     justify-content: space-between;
 }
 
+header nav {
+    display: flex;
+    flex-direction: row;
+    align-self: center;
+    gap: 16px;
+}
+
 footer {
     background-color: rgb(35, 121, 164);
     color: white;
@@ -129,4 +136,55 @@ footer {
 .popularne_kafelek:hover {
     background-color: rgb(25, 25, 25);
     color: rgb(245, 245, 245);
+}
+
+
+.account {
+    position: relative;
+}
+
+.account summary {
+    display: block;
+    list-style: none;
+    cursor: pointer;
+}
+
+.account summary::-webkit-details-marker {
+    display: none;
+}
+
+.konto_button {
+    display: block;
+    width: 40px; 
+    height: 40px;
+    border: none;
+    cursor: pointer;
+    object-fit: contain;
+}
+
+.konto_button summary {
+    display: block;
+    list-style: none;
+    cursor: pointer;
+}
+
+.konto-lista {
+    position: absolute;
+    min-width: 180px;
+    background-color:rgb(255, 255, 255);
+    padding: 8px 0;
+    border-radius: 8px;
+    right: 0;
+    top: calc(100% + 8px);
+}
+
+.konto-lista a, .konto-lista button {
+    display: block;
+    width: 100%;
+    padding: 10px 16px;
+    text-align: left;
+    text-decoration: none;
+    color: rgb(18, 18, 18);
+    background: none;
+    cursor: pointer;
 }

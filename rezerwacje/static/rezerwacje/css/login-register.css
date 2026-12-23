@@ -126,3 +126,34 @@
   line-height: 1;
   cursor: pointer;
 }
+
+.karta-biznes {
+  min-width: 400px;
+  max-width: 800px;
+}
+
+.grid-biznes {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  column-gap: 40px;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.field-name {
+  grid-column: 1/-1;
+  width: 50%;
+}
+
+.field-opis {
+  grid-column: 1/3;
+}
+
+
+
+
+
