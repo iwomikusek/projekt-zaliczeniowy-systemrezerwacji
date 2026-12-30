@@ -188,3 +188,45 @@ footer {
     background: none;
     cursor: pointer;
 }
+
+.biznesy {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 20px;
+    max-width: 1180px;
+    margin: auto;
+    padding: 40px;
+}
+
+.biznesy_card {
+    position: relative;
+    width: 250px;
+    height: 150px;
+    flex-shrink: 0;
+    box-sizing: border-box;
+    background-color: rgb(255, 255, 255);
+    border-radius: 20px;
+}
+
+.biznesy_card_name {
+    position: absolute;
+    bottom: 12px;
+    left: 15px;
+    font-weight: bold;
+}
+
+.sekcje-title {
+    right: 20px ;
+}
+
+.like_button_pre {
+    display: flex;
+    width: 40px; 
+    height: 40px;
+    border: none;
+    justify-content: center;
+    background-color: rgba(230, 230, 230, 0.4);
+    cursor: pointer;
+    padding: 0;
+}

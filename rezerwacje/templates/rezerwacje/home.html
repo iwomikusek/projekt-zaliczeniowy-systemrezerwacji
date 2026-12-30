@@ -25,6 +25,16 @@
     </div>
     </div>
 
-    <h3>Wybrane dla Ciebie</3>
-    <h3>Popularne</h3>
+
+<div class ="biznesy">
+    {% for biznes in Biznesy %}
+    <div class="biznesy_card">
+        <button type="button" class="like_button_pre">
+            <img src="{% static 'rezerwacje/images/like.png' %}">
+        </button>
+        <span class ="biznesy_card_name">{{ biznes.nazwa }}</span>
+    </div>
+    {% endfor %}
+</div>
+
 {% endblock %}

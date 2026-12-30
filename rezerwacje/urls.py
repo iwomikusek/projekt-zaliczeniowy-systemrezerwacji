@@ -9,4 +9,7 @@ urlpatterns = [
     path("register/", views.register, name="register"),
     path("logout/", auth_views.LogoutView.as_view(),name="logout"),
     path("biznes/", views.biznes, name="biznes"),
+    path("mbiznesy/", views.mbiznesy, name="moje_biznesy"),
+    path("mrezerwacje/", views.mrezerwacje, name="moje_rezerwacje"),
+    path("polubione/", views.polubione, name="polubione"),
 ]
