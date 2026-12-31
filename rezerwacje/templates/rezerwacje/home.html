@@ -29,9 +29,16 @@
 <div class ="biznesy">
     {% for biznes in Biznesy %}
     <div class="biznesy_card">
-        <button type="button" class="like_button_pre">
-            <img src="{% static 'rezerwacje/images/like.png' %}">
-        </button>
+        <form method="post" action="{% url 'polub' biznes.pk %}">
+            {% csrf_token %}
+            <button type="submit" class="like_button">
+                {% if user in biznes.liked.all %}
+                <img src="{% static 'rezerwacje/images/like_liked.png' %}">
+                {% else %}
+                <img src="{% static 'rezerwacje/images/like.png' %}">
+                {% endif %}
+            </button>
+        </form>
         <span class ="biznesy_card_name">{{ biznes.nazwa }}</span>
     </div>
     {% endfor %}

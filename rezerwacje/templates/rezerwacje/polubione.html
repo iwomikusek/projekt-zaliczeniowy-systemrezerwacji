@@ -1,0 +1,33 @@
+{% extends "rezerwacje/base.html" %}
+{% load static %}
+
+{% block title %}
+Polubione
+{% endblock %}
+
+{% block content %}
+<div class = "lista">
+    {% for biznes in Biznesy %}
+    <div class="wiersz-biznes">
+        <div class="wiersz-biznes_image"></div>
+
+        <div>
+            <div class="wiersz-biznes_name">{{ biznes.nazwa }}</div>
+            <span class="wiersz-biznes_kategoria">{{ biznes.get_kategoria_display }}</span>
+        </div>
+
+        <a href="#" class="wiersz_button_wiecej">wiecej</a>
+        
+        <form method="post" action="{% url 'polub' biznes.pk %}">
+            {% csrf_token %}
+            <button type="submit" class="wiersz-biznes_like">
+                <img src="{% static 'rezerwacje/images/like_liked.png' %}" alt="">
+            </button>
+
+        </form>
+    </div>
+    {% empty %}
+    <p> nie masz polubionych biznesow" </p>
+    {% endfor %} 
+</div>
+{% endblock %}

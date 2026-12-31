@@ -1,0 +1,63 @@
+.lista {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    width: 600px;
+    margin: 40px 20px;   
+}
+
+.wiersz-biznes {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    padding: 20px;
+    background:rgb(240, 240, 240);
+    border-radius: 20px;
+}
+
+.wiersz-biznes_image {
+    width: 160px;
+    height: 90px;
+    background-color: green;
+    border-radius: 16px;
+}
+
+.wiersz-biznes_name {
+    font-size: 24px; 
+}
+
+.wiersz-biznes_kategoria {
+    display: inline-block;
+    padding: 8px;
+    background-color: transparent;
+    color: rgb(18, 18, 18);
+    border: 2px solid rgb(18, 18, 18);
+    border-radius: 10px;
+    font-size: 12px; 
+}
+
+.wiersz_button_wiecej {
+    margin-left: auto;
+    padding: 6px 28px;
+    background: rgb(12, 137, 227);
+    color:rgb(0, 0, 0);
+    border-radius: 12px;
+    text-decoration: none;
+}
+
+.wiersz-biznes_like {
+    width: 40px;
+    height: 40px; 
+    border:none;
+    border-radius: 50%;
+    background: rgba(125, 125, 125, 0.4);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+}
+
+.wiersz-biznes_like img{
+    width: 30px;
+    height: 30px;
+}

@@ -26,6 +26,10 @@ header nav {
 }
 
 footer {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    width: 100%;
     background-color: rgb(35, 121, 164);
     color: white;
     padding: 10px;
@@ -220,13 +224,23 @@ footer {
     right: 20px ;
 }
 
-.like_button_pre {
-    display: flex;
-    width: 40px; 
-    height: 40px;
+.like_button {
+    position: absolute;
+    top: 6px;
+    right: 6px;
+    width: 40px;
+    height: 40px;    
     border: none;
+    border-radius: 50%;
+    display: flex;
     justify-content: center;
+    align-items: center;
     background-color: rgba(230, 230, 230, 0.4);
     cursor: pointer;
     padding: 0;
+}
+
+.like_button img {
+    width: 24px;
+    height: 24px;
 }

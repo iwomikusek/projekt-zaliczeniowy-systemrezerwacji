@@ -1,0 +1,26 @@
+{% extends "rezerwacje/base.html" %}
+{% load static %}
+
+{% block title %}
+Polubione
+{% endblock %}
+
+{% block content %}
+<div class = "lista">
+    {% for biznes in Biznesy %}
+    <div class="wiersz-biznes">
+        <div class="wiersz-biznes_image"></div>
+
+        <div>
+            <div class="wiersz-biznes_name">{{ biznes.nazwa }}</div>
+            <span class="wiersz-biznes_kategoria">{{ biznes.get_kategoria_display }}</span>
+        </div>
+
+        <a href="#" class="wiersz_button_wiecej">wiecej</a>
+        
+    </div>
+    {% empty %}
+    <p> nie masz na razie żadnych rezerwacji </p>
+    {% endfor %} 
+</div>
+{% endblock %}

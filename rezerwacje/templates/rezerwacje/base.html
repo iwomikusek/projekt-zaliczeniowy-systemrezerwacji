@@ -7,6 +7,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
    
     <link rel="stylesheet" href="{% static 'rezerwacje/css/styles.css' %}">
+    <link rel="stylesheet" href="{% static 'rezerwacje/css/podstrony.css' %}">
     {% block extra_css %}{% endblock %}
 
     <title>
@@ -28,12 +29,12 @@
                     </summary>
                     <div class="konto-lista">
                         {% if is_business %}
-                            <a href="#">Moje usługi</a>
+                            <a href="{% url 'moje_biznesy' %}">Moje usługi</a>
                         {% else %} 
-                            <a href="#">Moje Rezerwacje</a>
+                            <a href="{% url 'moje_rezerwacje' %}">Moje Rezerwacje</a>
                         {% endif %}
 
-                        <a href="#">Polubione</a>
+                        <a href="{% url 'polubione' %}">Polubione</a>
                         
                         <form method="post" action="{% url 'logout' %}">
                             {% csrf_token %}

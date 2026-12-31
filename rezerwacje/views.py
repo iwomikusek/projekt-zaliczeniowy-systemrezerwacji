@@ -2,7 +2,7 @@ from urllib import request
 
 from django.contrib.auth import login
 from django.contrib.auth.forms import UserCreationForm
-from django.shortcuts import redirect, render
+from django.shortcuts import redirect, render, get_object_or_404
 from django.contrib.auth.decorators import login_required
 from .forms import BiznesForm
 from .models import Biznes
@@ -48,5 +48,17 @@ def mbiznesy(request):
 def mrezerwacje(request):
     return render(request, "rezerwacje/moje_rezerwacje.html")
 
+@login_required(login_url="login")
 def polubione(request):
-    return render(request, "rezerwacje/polubione.html")
+    context = {"Biznesy": request.user.polubione.all()}
+    return render(request, "rezerwacje/polubione.html", context)
+
+@login_required(login_url="login")
+def polub(request, pk):
+    if request.method == "POST":
+        firma = get_object_or_404(Biznes, pk=pk)
+        if request.user in firma.liked.all():
+            firma.liked.remove(request.user)
+        else:
+            firma.liked.add(request.user)
+    return redirect(request.META.get("HTTP_REFERER") or "home")

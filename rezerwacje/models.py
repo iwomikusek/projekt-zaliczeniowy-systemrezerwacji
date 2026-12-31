@@ -19,6 +19,7 @@ class Biznes(models.Model):
     telefon = models.CharField()
     kategoria = models.CharField(choices=Kategoria)
     opis = models.TextField()
+    liked = models.ManyToManyField(settings.AUTH_USER_MODEL, related_name="polubione", blank=True)
 
     def __str__(self):
         return self.nazwa

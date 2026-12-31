@@ -12,4 +12,5 @@ urlpatterns = [
     path("mbiznesy/", views.mbiznesy, name="moje_biznesy"),
     path("mrezerwacje/", views.mrezerwacje, name="moje_rezerwacje"),
     path("polubione/", views.polubione, name="polubione"),
+    path("polub/<int:pk>/", views.polub, name="polub"),
 ]
