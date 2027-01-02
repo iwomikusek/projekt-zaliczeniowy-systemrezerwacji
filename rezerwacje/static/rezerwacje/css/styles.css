@@ -81,26 +81,35 @@ footer {
 }
 
 .search-bar {
+    position: relative;
     display: flex;
     flex-direction: column;
     justify-content: center;
-    padding: 40px 10px;
-    margin: 20px 0;
+    padding: 0px;
+    margin: 140px auto 140px auto;
+    width: 100%;
+    max-width: 600px;
     align-items: center;
+
+}
+
+.search-bar form {
+    width: 100%;
 }
 
 .search-bar input {
+    box-sizing: border-box;
     width: 100%;
     max-width: 600px;
     padding: 20px;
-    border: none;
+    border: 2px solid transparent;
     border-radius: 50px;
-    background-color: rgb(255, 255, 255, 0.7);
+    background-color: rgb(255, 255, 255);
 } 
 
 .search-bar input:focus {
     outline: none;
-    border: 2px solid rgb(35, 47, 207);
+    border-color: rgb(35, 47, 207);
     box-shadow: 0px 4px 8px rgba(0, 0, 0, 0.6);
     -webkit-backdrop-filter: blur(5px);
     backdrop-filter: blur(30px);
@@ -108,13 +117,22 @@ footer {
 
 .popularne {
     display: none;
-    padding:24px;
+    position: absolute;
+    top: calc(100% - 2px);
+    padding: 24px;
     background-color: rgb(255, 255, 255);
     border-radius: 10px;
     box-shadow: 0px 4px 8px rgba(0, 0, 0, 0.6);
     max-width: 575px;
     align-self: center;
 }
+
+.popularne p {
+    margin-top: 0;
+    margin-bottom: 10px;
+    font-weight: bold;
+}
+
 
 .search-bar:focus-within .popularne {
     display: block;
@@ -134,6 +152,7 @@ footer {
     border: 2px solid rgb(18, 18, 18);
     border-radius: 10px;
     font-size: 12px;
+    text-decoration: none;
 
 }
 
@@ -178,11 +197,14 @@ footer {
     background-color:rgb(255, 255, 255);
     padding: 8px 0;
     border-radius: 8px;
-    right: 0;
-    top: calc(100% + 8px);
+    right: -7px;
+    top: calc(100% + 11px);
+    display: flex;
+    flex-direction: column;
 }
 
-.konto-lista a, .konto-lista button {
+
+.konto-lista a {
     display: block;
     width: 100%;
     padding: 10px 16px;
@@ -191,16 +213,67 @@ footer {
     color: rgb(18, 18, 18);
     background: none;
     cursor: pointer;
+    box-sizing: border-box;
 }
 
-.biznesy {
+.konto-lista a:hover {
+    background-color: rgb(245, 245, 245);
+}
+
+.konto-lista form {
     display: flex;
-    flex-wrap: wrap;
+    flex-direction: column;
+    padding: 8px 16px;
+    margin: 0;
+}
+
+.konto-nazwa {
+    display: block;
+    font-size: 18px;
+    font-weight: bold;
+    padding: 10px 16px;
+    text-align: center;
+    margin-bottom: 6px;
+    border-bottom: 1px solid rgb(200, 200, 200);
+    left: 4px;
+}
+
+.wyloguj_button {
+    align-self: center;
+    display: block;
+    width: 70%;
+    padding: 10px 16px;
+    text-align: center;
+    text-decoration: none;
+    border: none;
+    border-radius: 8px;
+    color: rgb(18, 18, 18);
+    background: rgb(220, 220, 220);
+    cursor: pointer;
+    margin-top: 6px;
+}
+
+.wyloguj_button:hover {
+    background-color: rgb(210, 20, 20);
+}
+
+.sekcja-title {
+    max-width: 1400px;
+    margin: 0px auto 12px auto;
+    padding: 0px 40px;
+    font-size: 20px;
+    font-weight: bold;
+    box-sizing: border-box;
+} 
+
+.biznesy {
+    display: grid;
+    grid-template-columns: repeat(5, 250px);
     justify-content: center;
     gap: 20px;
-    max-width: 1180px;
+    max-width: 1400px;
     margin: auto;
-    padding: 40px;
+    padding: 0 40px;
 }
 
 .biznesy_card {
@@ -211,6 +284,11 @@ footer {
     box-sizing: border-box;
     background-color: rgb(255, 255, 255);
     border-radius: 20px;
+}
+
+.biznesy_card:hover  {
+    transform: scale(1.05);
+    box-shadow: 0px 4px 8px rgba(0, 0, 0, 0.6);
 }
 
 .biznesy_card_name {
@@ -243,4 +321,52 @@ footer {
 .like_button img {
     width: 24px;
     height: 24px;
+}
+
+.popup {
+    width: 750px;
+    height: 750px;
+    max-width: 70%;
+    padding: 20px;
+    border: none;
+    border-radius: 10px;
+}
+
+.popup-content {
+    padding: 20px;
+}
+
+
+.popup-close {
+    position: absolute;
+    top: 6px;
+    right: 6px;
+    width: 40px;
+    height: 40px;
+    border: none;
+    border-radius: 50%;
+    background-color: rgba(230, 230, 230, 0.4);
+    cursor: pointer;
+}
+
+.popup-close img {
+    width: 24px;
+    height: 24px;
+}
+
+.popup-close:hover {
+    background-color: rgba(190, 190, 190, 0.4);
+}
+
+.button_wiecej {
+    margin-left: auto;
+    padding: 6px 28px;
+    background: rgb(35, 127, 201);
+    color:rgb(0, 0, 0);
+    border-radius: 12px;
+    text-decoration: none;
+}
+
+.button_wiecej:hover {
+    background: linear-gradient(to right, rgb(61, 126, 255), rgb(0, 80, 200)); 
 }

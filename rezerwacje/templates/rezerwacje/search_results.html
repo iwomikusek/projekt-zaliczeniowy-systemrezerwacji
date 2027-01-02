@@ -1,0 +1,43 @@
+{% extends "rezerwacje/base.html" %}
+{% load static %}
+
+{% block title %}
+Wyniki wyszukiwania: {{ request.GET.q }}
+{% endblock %}
+
+{% block content %}
+<div class="lista">
+    <h2>Wyniki dla: "{{ request.GET.q }}"</h2>
+    
+    
+    {% for biznes in matching %}
+    <div class="wiersz-biznes">
+        <div class="wiersz-biznes_image"></div>
+        <div>
+            <div class="wiersz-biznes_name">{{ biznes.nazwa }}</div>
+            <span class="wiersz-biznes_kategoria">{{ biznes.get_kategoria_display }}</span>
+        </div>
+        <a href="{% url 'firma_redirect' biznes.pk %}" class="button_wiecej">więcej</a>
+    </div>
+    {% empty %}
+    <p>Nie znaleziono wyników dla "{{ request.GET.q }}"</p>
+    {% endfor %}
+
+    {% if podobne %}
+    <h2>Podobne wyniki:</h2>
+    {% for biznes in podobne %}
+    <div class="wiersz-biznes">
+        <div class="wiersz-biznes_image"></div>
+        <div>
+            <div class="wiersz-biznes_name">{{ biznes.nazwa }}</div>
+            <span class="wiersz-biznes_kategoria">{{ biznes.get_kategoria_display }}</span>
+        </div>
+        <a href="{% url 'firma_redirect' biznes.pk %}" class="button_wiecej">więcej</a>
+    </div>
+    {% endfor %}
+    {% endif %}
+
+
+
+{% endblock %}
+

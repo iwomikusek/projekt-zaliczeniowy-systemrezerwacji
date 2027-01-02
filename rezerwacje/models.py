@@ -7,6 +7,8 @@ class Biznes(models.Model):
         ("barber", "Barber"),
         ("kosmetyczka", "Kosmetyczka"),
         ("masaz", "Masaz"),
+        ("dentysta", "Dentysta"),
+        ("trener", "Trener"),
         ("inne", "Inne"),
     ]
     

@@ -36,13 +36,17 @@
     font-size: 12px; 
 }
 
-.wiersz_button_wiecej {
+.button_wiecej {
     margin-left: auto;
     padding: 6px 28px;
-    background: rgb(12, 137, 227);
+    background: rgb(35, 127, 201);
     color:rgb(0, 0, 0);
     border-radius: 12px;
     text-decoration: none;
+}
+
+.button_wiecej:hover {
+    background: linear-gradient(to right, rgb(61, 126, 255), rgb(0, 80, 200)); 
 }
 
 .wiersz-biznes_like {

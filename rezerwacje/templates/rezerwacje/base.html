@@ -28,6 +28,7 @@
                         <img src="{% static 'rezerwacje/images/user-logged.png' %}" alt="Konto" class="konto_button">
                     </summary>
                     <div class="konto-lista">
+                        <div class="konto-nazwa">{{ user.first_name }}</div>
                         {% if is_business %}
                             <a href="{% url 'moje_biznesy' %}">Moje usługi</a>
                         {% else %} 
@@ -35,10 +36,11 @@
                         {% endif %}
 
                         <a href="{% url 'polubione' %}">Polubione</a>
+                        <a href="#">Ustawienia</a>
                         
                         <form method="post" action="{% url 'logout' %}">
                             {% csrf_token %}
-                            <button type="submit">Wyloguj się</button>
+                            <button type="submit" class="wyloguj_button">Wyloguj się</button>
                         </form>
                     </div>
                 </details>
@@ -60,6 +62,16 @@
         <p></p>
         <p>adres:</p>
 </footer>
+
+<script>
+    const menuview = document.querySelector('.account');
+
+    if (menuview) {
+        document.addEventListener("click", function(event) {
+            if (!menuview.contains(event.target)) menuview.open = false;
+        });
+    }
+</script>
 
 </body>
 

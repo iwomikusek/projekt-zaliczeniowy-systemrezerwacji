@@ -16,7 +16,7 @@ Polubione
             <span class="wiersz-biznes_kategoria">{{ biznes.get_kategoria_display }}</span>
         </div>
 
-        <a href="#" class="wiersz_button_wiecej">wiecej</a>
+        <a href="{% url 'firma_redirect' biznes.pk %}" class="button_wiecej">wiecej</a>
         
         <form method="post" action="{% url 'polub' biznes.pk %}">
             {% csrf_token %}

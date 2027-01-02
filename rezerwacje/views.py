@@ -8,16 +8,10 @@ from .forms import BiznesForm
 from .models import Biznes
 
 def home(request):
-
-    context = {
+    return render(request, "rezerwacje/home.html", {
         "title": "System Rezerwacji",
-        "Biznesy": Biznes.objects.all()
-    }
-    return render(
-        request,
-        "rezerwacje/home.html",
-        context, 
-    )
+        "Biznesy": Biznes.objects.all(),
+        "kategorie": Biznes.Kategoria,})
 
 def register(request):
     form = UserCreationForm(request.POST or None)
@@ -42,9 +36,11 @@ def biznes(request):
         return redirect("home")
     return render(request, "uzytkownik/biznes.html")
 
+@login_required(login_url="login")
 def mbiznesy(request):
     return render(request, "rezerwacje/moje_biznesy.html")
 
+@login_required(login_url="login")
 def mrezerwacje(request):
     return render(request, "rezerwacje/moje_rezerwacje.html")
 
@@ -62,3 +58,25 @@ def polub(request, pk):
         else:
             firma.liked.add(request.user)
     return redirect(request.META.get("HTTP_REFERER") or "home")
+
+
+def search(request):
+    query = request.GET.get("q", "")
+    matching = (Biznes.objects.filter(nazwa__icontains=query)
+                | Biznes.objects.filter(kategoria__icontains=query))
+    podobne = Biznes.objects.filter(
+        kategoria__in=[biznes.kategoria for biznes in matching]).exclude(pk__in=matching)
+    return render(request, "rezerwacje/search_results.html", {"q": query, "matching": matching, "podobne": podobne})
+
+
+@login_required(login_url="login")
+def kategoria(request, slug):
+    return render(request, "rezerwacje/kategoria_search.html", {
+        "category_name": dict(Biznes.Kategoria).get(slug, slug),
+        "biznesy": Biznes.objects.filter(kategoria=slug)})
+
+@login_required(login_url="login")
+def firmredirect(request, pk):
+    return render(request, "rezerwacje/firma_redirect.html", 
+                  {"biznes": get_object_or_404(Biznes, pk=pk)})
+

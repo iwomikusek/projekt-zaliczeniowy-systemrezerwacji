@@ -11,37 +11,69 @@
 
 {% block content %}
     <div class="search-bar">
-        <input type="text" placeholder="Wyszukaj usługę...">
-
+        <form method="get" action="{% url 'search_results' %}">
+            <input type="text" name="q" placeholder="Wyszukaj usługę..." 
+            value="{{ request.GET.q }}">
+        </form>
     <div class="popularne">
+        <p> Popularne kategorie: </p>
         <div class="popularne-lista">
-            <div class="popularne_kafelek">Fryzjer</div>
-            <div class="popularne_kafelek">Salon kosmetyczny</div>
-            <div class="popularne_kafelek">Fizjoterapia</div>
-            <div class="popularne_kafelek">Masaż</div>
-            <div class="popularne_kafelek">Dentysta</div>
-            <div class="popularne_kafelek">Trenening</div>
+            {% for slug, kategoria in kategorie %}
+            <a class="popularne_kafelek" href="{% url 'kategoria_search' slug %}">{{ kategoria }}</a>
+            {% endfor %}
         </div>
     </div>
     </div>
 
 
-<div class ="biznesy">
-    {% for biznes in Biznesy %}
-    <div class="biznesy_card">
-        <form method="post" action="{% url 'polub' biznes.pk %}">
-            {% csrf_token %}
-            <button type="submit" class="like_button">
-                {% if user in biznes.liked.all %}
-                <img src="{% static 'rezerwacje/images/like_liked.png' %}">
-                {% else %}
-                <img src="{% static 'rezerwacje/images/like.png' %}">
-                {% endif %}
-            </button>
-        </form>
-        <span class ="biznesy_card_name">{{ biznes.nazwa }}</span>
+    <p class="sekcja-title">Polecane dla Ciebie:</p>
+    <div class ="biznesy">
+        {% for biznes in Biznesy %}
+        <div class="biznesy_card" data-popup="popup-{{ biznes.pk }}">
+            <form method="post" action="{% url 'polub' biznes.pk %}">
+                {% csrf_token %}
+                <button type="submit" class="like_button">
+                    {% if user in biznes.liked.all %}
+                    <img src="{% static 'rezerwacje/images/like_liked.png' %}">
+                    {% else %}
+                    <img src="{% static 'rezerwacje/images/like.png' %}">
+                    {% endif %}
+                </button>
+            </form>
+            <span class ="biznesy_card_name">{{ biznes.nazwa }}</span>
+        </div>
+
+        <dialog class="popup" id="popup-{{ biznes.pk }}">
+            <div class="popup_content">
+                <h2>{{ biznes.nazwa }}</h2>
+                <p>Kategoria: {{ biznes.get_kategoria_display }}</p>
+                <p>Opis: {{ biznes.opis }}</p>
+                <p>Adres: {{ biznes.adres }}</p>
+                <p>Telefon: {{ biznes.telefon }}</p>
+                <form method="dialog">
+                    <button type="submit" class="popup-close">
+                        <img src="{% static 'rezerwacje/images/close-symbol.png' %}">
+                    </button>
+                </form>
+                <a href="{% url 'firma_redirect' biznes.pk %}" class="button_wiecej">wiecej</a>
+            </div>
+        </dialog>
+        {% endfor %}
     </div>
-    {% endfor %}
-</div>
+
+<script>
+    document.querySelectorAll(".biznesy_card").forEach(function(card) {
+        card.addEventListener("click", function(c) {
+            if (c.target.closest("form")) return;
+            document.getElementById(card.dataset.popup).showModal();
+        });
+    });
+
+    document.querySelectorAll(".popup").forEach(function(popup) {
+        popup.addEventListener("click", function(p) {
+            if (p.target === popup) popup.close();
+        });
+    });
+</script>
 
 {% endblock %}
